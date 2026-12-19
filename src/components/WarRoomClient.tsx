@@ -732,12 +732,12 @@ export function WarRoomClient({ initialOutput }: WarRoomClientProps) {
 
         {/* Top Telemetry Bar (4 jewel KPI cards) */}
         <section className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 xl:grid-cols-4">
-          {/* 1. Events Running */}
+          {/* 1. Active Lineup */}
           <KpiCard
             icon={CalendarCheck}
             from="#FFB703"
             to="#FB5607"
-            label="Events Running"
+            label="Active Lineup"
             badge={
               eventsDelta !== 0 ? (
                 <span

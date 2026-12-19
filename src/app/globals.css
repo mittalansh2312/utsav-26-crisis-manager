@@ -1,0 +1,354 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   Royal Twilight Utsav — jewel-toned festival canvas
+   ========================================================================== */
+
+:root {
+  /* Canvas & surfaces */
+  --bg-twilight: #140d22;
+  --surface-plum: #1e1431;
+  --surface-raised: #2a1b42;
+
+  /* Text */
+  --text-ivory: #faf6f0;
+  --text-lilac: #ddd3e8;
+  --text-mist: #c9beda;
+  --text-dim: #9c8fae;
+
+  /* Jewel accents */
+  --marigold: #ffb703;
+  --rose-magenta: #f72585;
+  --peacock: #00bbf9;
+  --emerald: #10b981;
+  --saffron: #fb5607;
+  --amethyst: #a78bfa;
+  --crimson: #ff4d6d;
+  --lapis: #7c9cff;
+
+  /* Light & lines */
+  --border-soft: rgba(250, 246, 240, 0.08);
+  --border-top-light: rgba(250, 246, 240, 0.18);
+  --diya: rgba(255, 183, 3, 0.22);
+
+  /* Legacy aliases (now jewel-toned) */
+  --bg-espresso: #140d22;
+  --bg-dusk: #140d22;
+  --accent-marigold: #ffb703;
+  --accent-terracotta: #ff4d6d;
+  --accent-sage: #10b981;
+  --accent-dusk-indigo: #7c9cff;
+  --accent-rani: #f72585;
+  --accent-turquoise: #00bbf9;
+  --accent-cobalt: #7c9cff;
+}
+
+html,
+body {
+  background-color: #140d22;
+  color: #faf6f0;
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Fine sandstone grain over the background only (content sits above z-index 1) */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.06;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n' x='0' y='0' width='100%25' height='100%25'><feTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='matrix' values='0 0 0 0 0.98  0 0 0 0 0.92  0 0 0 0 0.82  0 0 0 0.9 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  background-size: 200px 200px;
+}
+
+.font-mono-num {
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, Monaco,
+    Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Ticker ---------- */
+@keyframes ticker-scroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-ticker {
+  display: flex;
+  width: max-content;
+  animation: ticker-scroll 38s linear infinite;
+}
+
+.animate-ticker:hover {
+  animation-play-state: paused;
+}
+
+/* ---------- Legacy helpers (still referenced by older components) ---------- */
+@keyframes dash-flow {
+  to {
+    stroke-dashoffset: -28;
+  }
+}
+
+.animate-dash-flow {
+  animation: dash-flow 1.2s linear infinite;
+}
+
+@keyframes stage-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(255, 183, 3, 0.42);
+  }
+  50% {
+    box-shadow: 0 0 24px 4px rgba(255, 183, 3, 0.24);
+  }
+}
+
+.animate-stage-pulse {
+  animation: stage-pulse 2.2s ease-in-out infinite;
+}
+
+/* ---------- Jewel scrollbar ---------- */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #140d22;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 183, 3, 0.5),
+    rgba(247, 37, 133, 0.5)
+  );
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 183, 3, 0.8),
+    rgba(247, 37, 133, 0.8)
+  );
+}
+
+/* ==========================================================================
+   Modal / hazard keyframes
+   ========================================================================== */
+
+@keyframes royal-pop {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes royal-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes hazard-slide {
+  to {
+    background-position: 28px 0;
+  }
+}
+
+/* ==========================================================================
+   Component layer (Tailwind utilities can still override these)
+   ========================================================================== */
+
+@layer components {
+  /* The atmospheric canvas: layered ambient washes, no flat black voids */
+  .royal-canvas {
+    background:
+      radial-gradient(
+        ellipse 62% 42% at 50% -8%,
+        rgba(255, 183, 3, 0.26) 0%,
+        rgba(255, 183, 3, 0.08) 45%,
+        transparent 72%
+      ),
+      radial-gradient(
+        ellipse 46% 40% at 3% 24%,
+        rgba(247, 37, 133, 0.22) 0%,
+        transparent 68%
+      ),
+      radial-gradient(
+        ellipse 44% 38% at 99% 30%,
+        rgba(0, 187, 249, 0.17) 0%,
+        transparent 70%
+      ),
+      radial-gradient(
+        ellipse 52% 40% at 94% 98%,
+        rgba(16, 185, 129, 0.15) 0%,
+        transparent 70%
+      ),
+      radial-gradient(
+        ellipse 52% 40% at 6% 100%,
+        rgba(251, 86, 7, 0.18) 0%,
+        transparent 70%
+      ),
+      radial-gradient(
+        ellipse 70% 50% at 50% 55%,
+        rgba(124, 58, 237, 0.12) 0%,
+        transparent 75%
+      ),
+      linear-gradient(180deg, #1b1032 0%, #140d22 55%, #110a1d 100%);
+  }
+
+  /* Architectural blueprint grid (apply with opacity-[0.04]) */
+  .royal-grid {
+    background-image:
+      linear-gradient(rgba(250, 246, 240, 1) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(250, 246, 240, 1) 1px, transparent 1px);
+    background-size: 56px 56px;
+    -webkit-mask-image: radial-gradient(
+      ellipse 90% 75% at 50% 38%,
+      #000 25%,
+      transparent 82%
+    );
+    mask-image: radial-gradient(
+      ellipse 90% 75% at 50% 38%,
+      #000 25%,
+      transparent 82%
+    );
+  }
+
+  .animate-royal-pop {
+    animation: royal-pop 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .animate-royal-fade {
+    animation: royal-fade 0.22s ease-out both;
+  }
+
+  /* Crimson stripes on an amber ground, drifting slowly */
+  .hazard-stripes {
+    background-color: rgba(255, 183, 3, 0.2);
+    background-image: linear-gradient(
+      135deg,
+      rgba(255, 77, 109, 0.42) 25%,
+      transparent 25%,
+      transparent 50%,
+      rgba(255, 77, 109, 0.42) 50%,
+      rgba(255, 77, 109, 0.42) 75%,
+      transparent 75%
+    );
+    background-size: 28px 28px;
+    animation: hazard-slide 1.6s linear infinite;
+  }
+
+  /* Cursor-tracking festive edge-glow (--mouse-x / --mouse-y set by pointer trackers).
+     The host element must be positioned (relative / absolute). */
+  .glow-card {
+    isolation: isolate;
+  }
+
+  .glow-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    background: radial-gradient(
+      240px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+      rgba(255, 183, 3, 0.22),
+      transparent 70%
+    );
+  }
+
+  .glow-card::after {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    z-index: 2;
+    border-radius: inherit;
+    padding: 1px;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    background: radial-gradient(
+      200px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+      rgba(255, 183, 3, 0.9),
+      transparent 70%
+    );
+    -webkit-mask: linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    mask-composite: exclude;
+  }
+
+  .glow-btn::before {
+    background: radial-gradient(
+      130px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+      rgba(255, 183, 3, 0.3),
+      transparent 70%
+    );
+  }
+
+  .glow-btn::after {
+    background: radial-gradient(
+      100px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+      rgba(255, 183, 3, 0.95),
+      transparent 70%
+    );
+  }
+
+  .glow-card:focus-visible::before,
+  .glow-card:focus-visible::after {
+    opacity: 1;
+  }
+
+  @media (hover: hover) {
+    .glow-card:hover::before,
+    .glow-card:hover::after {
+      opacity: 1;
+    }
+  }
+
+  /* Magnetic label: parent carries data-magnetic and receives --mag-x/--mag-y */
+  .magnetic-label {
+    display: inline-block;
+    transform: translate3d(var(--mag-x, 0px), var(--mag-y, 0px), 0);
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .magnetic-label {
+    transform: none !important;
+    transition: none !important;
+  }
+  .glow-card::before,
+  .glow-card::after {
+    transition: none !important;
+  }
+  .hazard-stripes,
+  .animate-royal-pop,
+  .animate-royal-fade {
+    animation: none !important;
+  }
+}
